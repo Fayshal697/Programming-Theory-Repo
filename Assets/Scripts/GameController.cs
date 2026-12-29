@@ -78,12 +78,17 @@ public class GameController : MonoBehaviour
         if (GameDataManager.Instance != null)
         {
             GameDataManager.Instance.TrySetHighScore(finalScore);
-            finalScoreText.text = $"Score: {finalScore}\nHighscore: {GameDataManager.Instance.HighScoreName} ({GameDataManager.Instance.HighScore})";
+            finalScoreText.text =
+                $"Player: {GameDataManager.Instance.PlayerName}\n" +
+                $"Current Score: {finalScore}\n" +
+                $"Highscore: {GameDataManager.Instance.HighScoreName} - {GameDataManager.Instance.HighScore}";
         }
         else
         {
-            // Fallback jika testing langsung dari 1_GameScene tanpa melewati 0_MenuScene
-            finalScoreText.text = $"Score: {finalScore}\nHighscore: (Jalankan dari Menu)";
+            finalScoreText.text =
+                $"Player: Guest\n" +
+                $"Current Score: {finalScore}\n" +
+                $"Highscore: (Jalankan dari Menu)";
         }
 
         if (gameOverPanel != null)
